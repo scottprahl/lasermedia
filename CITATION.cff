@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use lasermedia, please cite this software."
+title: "lasermedia"
+version: "0.1.0"
+date-released: 2026-03-01
+type: software
+authors:
+  - family-names: "Prahl"
+    given-names: "Scott"
+    email: "scott.prahl@oit.edu"
+license: "MIT"
+repository-code: "https://github.com/scottprahl/lasermedia"
+abstract: "Python tools for accessing laser material absorption and fluorescence spectra."

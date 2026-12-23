@@ -1,0 +1,132 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lasermedia", "lasermedia.data"]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "lasermedia.__version__" }
+
+[tool.setuptools.package-data]
+"lasermedia" = ["jupyter_lite_config.json"]
+"lasermedia.data" = ["*.json", "*.csv"]
+
+[project]
+name = "lasermedia"
+authors = [
+    { name = "Scott Prahl", email = "scott.prahl@oit.edu" },
+]
+description = "Convenience Python helpers for laser material spectra"
+keywords = [
+    "laser",
+    "spectra",
+    "absorption",
+    "fluorescence",
+    "optical properties",
+]
+readme = "README.rst"
+license = "MIT"
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dynamic = ["version"]
+dependencies = [
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+docs = [
+    "Sphinx>=8.1.3",
+    "nbsphinx>=0.9.7",
+    "sphinx-automodapi",
+    "sphinx-rtd-theme",
+    "ipython",
+]
+dev = [
+    "pytest",
+    "nbconvert",
+    "nbformat",
+    "ruff",
+    "rstcheck[toml,sphinx]",
+    "yamllint",
+    "pylint",
+    "requests",
+    "PyYAML",
+    "notebook",
+    "build",
+    "check-manifest",
+    "pyroma",
+    "black[jupyter]",
+]
+lite = [
+    "jupyterlite-core>=0.7,<0.8",
+    "jupyterlite-pyodide-kernel>=0.7,<0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/scottprahl/lasermedia"
+Documentation = "https://lasermedia.readthedocs.io"
+Source = "https://github.com/scottprahl/lasermedia"
+Tracker = "https://github.com/scottprahl/lasermedia/issues"
+
+[project.scripts]
+lasermedia-import = "lasermedia.importer:main"
+lasermedia-plots = "lasermedia.plotting:main"
+
+[tool.ruff]
+line-length = 110
+exclude = [".git", "__pycache__", "docs", ".venv"]
+
+[tool.ruff.lint]
+select = ["D", "E", "F", "W"]
+ignore = ["D212"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.check-manifest]
+ignore = [
+    ".readthedocs.yaml",
+    "docs/*",
+    "docs/**/*",
+    "Makefile",
+]
+
+[tool.pytest.ini_options]
+markers = ["notebooks"]
+pythonpath = ["."]
+
+[tool.pylint]
+disable = [
+    "invalid-name",
+    "line-too-long",
+    "too-many-locals",
+    "too-many-arguments",
+    "consider-using-f-string",
+]
+
+[tool.flake8]
+ignore = ["W503", "D212"]
+per-file-ignores = [
+    "__init__.py:F401,F403",
+]
+exclude = [
+    ".git",
+    "__pycache__",
+    "docs",
+    "lasermedia/.ipynb_checkpoints",
+]
+max-line-length = 110
+docstring-convention = "google"

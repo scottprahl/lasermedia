@@ -1,0 +1,48 @@
+# yamllint disable rule:truthy
+---
+name: Update Citation
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  update-citation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.release.target_commitish || github.ref }}
+
+      - name: Install python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install requests PyYAML
+
+      - name: Update CITATION.cff
+        if: ${{ hashFiles('CITATION.cff') != '' }}
+        run: |
+          python .github/scripts/update_citation.py
+
+      - name: Commit and Push CITATION.cff Update
+        if: ${{ hashFiles('CITATION.cff') != '' }}
+        run: |
+          TARGET_REF="${{ github.ref_name }}"
+          if [ -n "${{ github.event.release.target_commitish }}" ]; then
+            TARGET_REF="${{ github.event.release.target_commitish }}"
+          fi
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git diff --exit-code || (
+            git add CITATION.cff &&
+            git commit -m "Update CITATION.cff with latest release date" &&
+            git push origin "HEAD:${TARGET_REF}"
+          )

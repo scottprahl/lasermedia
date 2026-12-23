@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/usr/bin/env perl
 #
 # make_cad_pages - create web pages from PhotochemCAD database
 # 
@@ -38,7 +38,7 @@ if ($opt_version) {print ("$0 version $VERSION\n"); exit(0);}
 ################
 # MAIN PROGRAM #
 ################
-my $site_dir = "lasermedia";
+my $site_dir = "perl-lasermedia";
 
 do_cmd("mkdir '$site_dir'") unless -d "$site_dir";
 do_cmd("mkdir '$site_dir/data'" ) unless -d "$site_dir/data";

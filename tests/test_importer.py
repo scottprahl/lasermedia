@@ -30,9 +30,7 @@ def test_load_legacy_index_reads_expected_entry_count(repo_root: Path) -> None:
 
 def test_importer_writes_catalog_and_csv_files(repo_root: Path, tmp_path: Path) -> None:
     """Importing should create packaged CSV files plus the catalog JSON."""
-    catalog = import_legacy_dataset(
-        repo_root / "src" / "contents.txt", tmp_path / "data"
-    )
+    catalog = import_legacy_dataset(repo_root / "src" / "contents.txt", tmp_path / "data")
 
     assert len(catalog["scans"]) == 91
     assert len(catalog["materials"]) == 22
@@ -43,13 +41,9 @@ def test_importer_writes_catalog_and_csv_files(repo_root: Path, tmp_path: Path) 
     assert (tmp_path / "data" / "CEYLF1.fluor.csv").exists()
 
 
-def test_importer_preserves_absorption_header_metadata(
-    repo_root: Path, tmp_path: Path
-) -> None:
+def test_importer_preserves_absorption_header_metadata(repo_root: Path, tmp_path: Path) -> None:
     """Absorption scans should retain the key Perl header metadata."""
-    catalog = import_legacy_dataset(
-        repo_root / "src" / "contents.txt", tmp_path / "data"
-    )
+    catalog = import_legacy_dataset(repo_root / "src" / "contents.txt", tmp_path / "data")
 
     header = catalog["scans"]["NDYAG"]["header"]
     assert header["experiment_date"] == "22 January 1988"
@@ -61,13 +55,9 @@ def test_importer_preserves_absorption_header_metadata(
     assert header["thickness_mm"] == 1.8
 
 
-def test_importer_preserves_fluorescence_header_metadata(
-    repo_root: Path, tmp_path: Path
-) -> None:
+def test_importer_preserves_fluorescence_header_metadata(repo_root: Path, tmp_path: Path) -> None:
     """Fluorescence scans should retain their detector and polarization metadata."""
-    catalog = import_legacy_dataset(
-        repo_root / "src" / "contents.txt", tmp_path / "data"
-    )
+    catalog = import_legacy_dataset(repo_root / "src" / "contents.txt", tmp_path / "data")
 
     header = catalog["scans"]["CEYLF1"]["header"]
     assert header["experiment_date"] == "15 August 1994"

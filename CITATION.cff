@@ -1,13 +1,20 @@
 cff-version: 1.2.0
-message: "If you use lasermedia, please cite this software."
-title: "lasermedia"
-version: "0.1.0"
-date-released: 2026-03-01
 type: software
+message: If you use this software, please cite it as below.
+title: 'lasermedia: Absorption and fluorescence spectra of laser materials'
+version: 0.1.0
+date-released: '2026-12-22'
+repository-code: https://github.com/scottprahl/lasermedia
+license: MIT
 authors:
-  - family-names: "Prahl"
-    given-names: "Scott"
-    email: "scott.prahl@oit.edu"
-license: "MIT"
-repository-code: "https://github.com/scottprahl/lasermedia"
-abstract: "Python tools for accessing laser material absorption and fluorescence spectra."
+- family-names: Prahl
+  given-names: Scott
+  orcid: https://orcid.org/0000-0003-1468-6851
+  email: scott.prahl@oit.edu
+abstract: lasermedia provides tabulated absorption and fluorescence spectra of laser
+  materials from the NASA Laser Spectra Database, and interpolates them to any wavelength.
+keywords:
+- absorption
+- fluorescence
+- laser materials
+- spectra

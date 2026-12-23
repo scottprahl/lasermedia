@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from lasermedia.plotting import main, plot_material
+from lasermedia.plotting import main, normalize_formats, plot_material, plot_scan
 
 
 @pytest.fixture(name="sample_catalog")
@@ -110,3 +110,30 @@ def test_plotting_main_generates_all_cataloged_scan_files(
     assert (tmp_path / "absorption" / "NDYAG.svg").exists()
     assert (tmp_path / "fluorescence" / "NDYLF.png").exists()
     assert (tmp_path / "fluorescence" / "NDYLF.svg").exists()
+
+
+def test_plotting_main_with_one_material_or_scan(tmp_path: Path, capsys) -> None:
+    """The command line can draw one material or one scan of the packaged data."""
+    assert main(["--material", "Nd:Y3Al5O12", "--format", "png", "--outdir", str(tmp_path / "a")]) == 0
+    assert main(["--scan", "CEYLF1", "--format", "svg", "--outdir", str(tmp_path / "b")]) == 0
+    files = [path.relative_to(tmp_path).as_posix() for path in sorted(tmp_path.rglob("*.*g"))]
+    assert files == ["a/absorption/NDYAG.png", "b/fluorescence/CEYLF1.svg"]
+    assert "Generated 1 plot files" in capsys.readouterr().out
+
+
+def test_formats() -> None:
+    """Formats lose their dots and duplicates, and default to PNG and SVG."""
+    assert normalize_formats() == ("png", "svg")
+    assert normalize_formats([]) == ("png", "svg")
+    assert normalize_formats([".PNG", "png", "pdf"]) == ("png", "pdf")
+
+
+def test_plotting_errors(tmp_path: Path) -> None:
+    """Scans that cannot be drawn are errors."""
+    with pytest.raises(ValueError, match="unknown scan"):
+        plot_scan("NONE", tmp_path)
+    with pytest.raises(ValueError, match="scans payload"):
+        plot_scan("NONE", tmp_path, catalog={"scans": []})
+    excitation = {"scans": {"A": {"material_name": "Nd:YAG", "kind": "excitation"}}}
+    with pytest.raises(ValueError, match="unsupported plot kind"):
+        plot_scan("A", tmp_path, catalog=excitation)

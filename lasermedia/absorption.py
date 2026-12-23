@@ -18,7 +18,7 @@ from .catalog import (
     resolve_scan,
     scan_header,
 )
-from .interpolation import interpolate_point
+from .interpolation import interpolate
 
 
 class Absorber:
@@ -27,6 +27,9 @@ class Absorber:
     An :class:`Absorber` instance owns one tabulated absorption spectrum,
     exposes the original parsed scan header, and interpolates absorption values
     at requested wavelengths.
+
+    The absorption is for unity concentration, so multiply it by the doping of the
+    crystal, for example by 0.01 for 1% Nd:YAG.
     """
 
     def __init__(
@@ -56,9 +59,7 @@ class Absorber:
         if units != "per-m":
             raise ValueError("only 'per-m' is currently supported")
 
-        payload = (
-            catalog_payload(catalog) if catalog is not None else load_packaged_catalog()
-        )
+        payload = catalog_payload(catalog) if catalog is not None else load_packaged_catalog()
         metadata = resolve_scan(payload, name, ABSORPTION_KIND, scan=scan)
         self._catalog = payload
         self._metadata = metadata
@@ -71,27 +72,22 @@ class Absorber:
         """Return interpolated absorption for one wavelength or a sequence.
 
         Args:
-            lambda0: One wavelength in meters or a sequence of wavelengths in
-                meters.
+            lambda0: One wavelength in meters, or a list, tuple, or numpy array
+                of wavelengths in meters.
 
         Returns:
-            A single absorption value in ``1 / m`` for scalar input, or a list
-            of values for sequence input. Values outside the tabulated range are
-            returned as ``nan``.
+            A single absorption value for unity concentration in ``1 / m`` for scalar input,
+            a list for a list or tuple, or a numpy array for a numpy array. Values
+            outside the tabulated range are returned as ``nan``.
         """
-        if isinstance(lambda0, (list, tuple)):
-            return [
-                interpolate_point(self.lambda_table, self.mua_table, value)
-                for value in lambda0
-            ]
-        return interpolate_point(self.lambda_table, self.mua_table, lambda0)
+        return interpolate(self.lambda_table, self.mua_table, lambda0)
 
     def tabulated(self) -> tuple[list[float], list[float]]:
         """Return the tabulated spectrum as wavelength and absorption arrays.
 
         Returns:
             A two-item tuple containing wavelengths in nanometers and
-            absorption values in ``1 / m``.
+            absorption values for unity concentration in ``1 / m``.
         """
         return self.lambda_table, self.mua_table
 

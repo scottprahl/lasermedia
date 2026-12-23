@@ -1,21 +1,27 @@
 .DS_Store
+.cache/
+.coverage
+.coverage.*
 .gh-pages/
+.ipynb_checkpoints/
 .jupyterlite.doit.db
 .lite_src/
-.matplotlib/
-.pylint.d/
 .pytest_cache/
+.rcheck/
 .ruff_cache/
-.uv-cache/
 .venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
 _site/
 build/
 dist/
 docs/_build/
-docs/.jupyter/
-plots/
-lasermedia.egg-info/
+docs/api/
+htmlcov/
 uv.lock
-__pycache__/
-*.py[cod]
+
+# made by `make plots`
+plots/
+# made by makepages.pl
 perl-lasermedia/

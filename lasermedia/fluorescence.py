@@ -18,7 +18,7 @@ from .catalog import (
     resolve_scan,
     scan_header,
 )
-from .interpolation import interpolate_point
+from .interpolation import interpolate
 
 
 class Fluorophore:
@@ -48,9 +48,7 @@ class Fluorophore:
             ValueError: If the scan cannot be resolved from the catalog.
             FileNotFoundError: If the packaged CSV data file is missing.
         """
-        payload = (
-            catalog_payload(catalog) if catalog is not None else load_packaged_catalog()
-        )
+        payload = catalog_payload(catalog) if catalog is not None else load_packaged_catalog()
         metadata = resolve_scan(payload, name, FLUORESCENCE_KIND, scan=scan)
         self._catalog = payload
         self._metadata = metadata
@@ -62,20 +60,15 @@ class Fluorophore:
         """Return interpolated normalized fluorescence at one or more wavelengths.
 
         Args:
-            lambda0: One wavelength in meters or a sequence of wavelengths in
-                meters.
+            lambda0: One wavelength in meters, or a list, tuple, or numpy array
+                of wavelengths in meters.
 
         Returns:
-            A single normalized fluorescence value for scalar input, or a list
-            of values for sequence input. Values outside the tabulated range are
-            returned as ``nan``.
+            A single normalized fluorescence value for scalar input,
+            a list for a list or tuple, or a numpy array for a numpy array. Values
+            outside the tabulated range are returned as ``nan``.
         """
-        if isinstance(lambda0, (list, tuple)):
-            return [
-                interpolate_point(self.lambda_table, self.intensity_table, value)
-                for value in lambda0
-            ]
-        return interpolate_point(self.lambda_table, self.intensity_table, lambda0)
+        return interpolate(self.lambda_table, self.intensity_table, lambda0)
 
     def tabulated(self) -> tuple[list[float], list[float]]:
         """Return the tabulated spectrum as wavelength and intensity arrays.

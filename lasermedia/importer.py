@@ -245,9 +245,7 @@ def _parse_header_metadata(lines: list[str]) -> dict[str, object]:
         "detector_code": detector_code,
         "detector": _describe_detector(detector_code),
         "incident_polarization_code": incident_polarization_code,
-        "incident_polarization": _describe_incident_polarization(
-            incident_polarization_code
-        ),
+        "incident_polarization": _describe_incident_polarization(incident_polarization_code),
         "sample_alignment_code": sample_alignment_code,
         "sample_alignment": _describe_sample_alignment(sample_alignment_code),
     }
@@ -277,9 +275,7 @@ def _parse_wavelengths(line: str) -> tuple[float, float, float]:
     return lambda_min_um * 1000.0, lambda_max_um * 1000.0, delta_um * 1000.0
 
 
-def _parse_data_block(
-    lines: list[str], start_index: int, point_count: int
-) -> list[float]:
+def _parse_data_block(lines: list[str], start_index: int, point_count: int) -> list[float]:
     """Parse the raw y-values that follow the ``EOH`` marker.
 
     Args:
@@ -360,15 +356,10 @@ def parse_legacy_scan(entry) -> tuple[dict[str, object], list[tuple[float, float
     expected_points = int(round((lambda_max_nm - lambda_min_nm) / delta_nm + 1))
     if expected_points != point_count:
         raise ValueError(
-            "point count mismatch for "
-            f"{entry.source_path.name}: expected {expected_points}, "
-            f"got {point_count}"
+            "point count mismatch for " f"{entry.source_path.name}: expected {expected_points}, " f"got {point_count}"
         )
 
-    rows = [
-        (lambda_min_nm + idx * delta_nm, processed_values[idx])
-        for idx in range(point_count)
-    ]
+    rows = [(lambda_min_nm + idx * delta_nm, processed_values[idx]) for idx in range(point_count)]
 
     data_file = f"{entry.stem}.{CSV_SUFFIX_BY_KIND[kind]}.csv"
     metadata = {
@@ -387,9 +378,7 @@ def parse_legacy_scan(entry) -> tuple[dict[str, object], list[tuple[float, float
     return metadata, rows
 
 
-def _write_csv(
-    rows: list[tuple[float, float]], data_file: Path, value_label: str
-) -> None:
+def _write_csv(rows: list[tuple[float, float]], data_file: Path, value_label: str) -> None:
     """Write one imported spectrum CSV.
 
     Args:
@@ -403,9 +392,7 @@ def _write_csv(
         writer.writerows(rows)
 
 
-def import_legacy_dataset(
-    index_path: str | Path, data_dir: str | Path
-) -> dict[str, object]:
+def import_legacy_dataset(index_path: str | Path, data_dir: str | Path) -> dict[str, object]:
     """Import the full legacy dataset into ``data_dir``.
 
     Args:
@@ -488,10 +475,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     catalog = import_legacy_dataset(args.index, args.outdir)
-    print(
-        f"Imported {len(catalog['scans'])} scans across {len(catalog['materials'])} materials "
-        f"into {args.outdir}"
-    )
+    print(f"Imported {len(catalog['scans'])} scans across {len(catalog['materials'])} materials " f"into {args.outdir}")
     return 0
 
 

@@ -58,9 +58,7 @@ def normalize_formats(formats: list[str] | tuple[str, ...] | None = None) -> tup
     return tuple(normalized) or DEFAULT_FORMATS
 
 
-def plot_output_path(
-    output_dir: str | Path, kind: str, scan_id: str, image_format: str
-) -> Path:
+def plot_output_path(output_dir: str | Path, kind: str, scan_id: str, image_format: str) -> Path:
     """Return the deterministic output path for one rendered scan.
 
     Args:
@@ -146,7 +144,7 @@ def plot_absorption(
         values,
         output_path,
         title=f"{absorber.name} ({absorber.scan_id})",
-        ylabel="Absorption [1/m]",
+        ylabel="Absorption for unity concentration [1/m]",
         color="#0b5c85",
     )
 
@@ -221,15 +219,9 @@ def plot_scan(
     for image_format in normalize_formats(formats):
         output_path = plot_output_path(output_dir, kind, scan_id, image_format)
         if kind == ABSORPTION_KIND:
-            outputs.append(
-                plot_absorption(name, output_path, scan=scan_id, catalog=payload)
-            )
-        elif kind == FLUORESCENCE_KIND:
-            outputs.append(
-                plot_fluorescence(name, output_path, scan=scan_id, catalog=payload)
-            )
+            outputs.append(plot_absorption(name, output_path, scan=scan_id, catalog=payload))
         else:
-            raise ValueError(f"unsupported plot kind: {kind}")
+            outputs.append(plot_fluorescence(name, output_path, scan=scan_id, catalog=payload))
 
     return outputs
 

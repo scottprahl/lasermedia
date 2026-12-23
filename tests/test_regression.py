@@ -36,9 +36,7 @@ def _read_perl_rows(path: Path) -> list[tuple[float, float]]:
     return rows
 
 
-def _assert_rows_match(
-    actual: list[tuple[float, float]], expected: list[tuple[float, float]]
-) -> None:
+def _assert_rows_match(actual: list[tuple[float, float]], expected: list[tuple[float, float]]) -> None:
     """Assert that two tabulated spectra match within a tight tolerance."""
     assert len(actual) == len(expected)
     for (actual_x, actual_y), (expected_x, expected_y) in zip(actual, expected):
@@ -48,9 +46,7 @@ def _assert_rows_match(
 
 def test_header_parsing_from_representative_raw_files(repo_root: Path) -> None:
     """Representative raw scans should parse into the expected header metadata."""
-    entries = {
-        entry.stem: entry for entry in load_legacy_index(repo_root / "src" / "contents.txt")
-    }
+    entries = {entry.stem: entry for entry in load_legacy_index(repo_root / "src" / "contents.txt")}
 
     ndyag_metadata, _ = parse_legacy_scan(entries["NDYAG"])
     ceylf1_metadata, _ = parse_legacy_scan(entries["CEYLF1"])
@@ -66,13 +62,11 @@ def test_header_parsing_from_representative_raw_files(repo_root: Path) -> None:
 def test_absorption_import_matches_perl_oracle_and_clamps(
     imported_dataset: dict[str, object],
     oracle_data_dir: Path,
-    perl_name_id_by_stem: dict[str, str],
 ) -> None:
     """Absorption imports should clamp nonpositive values and match the oracle."""
     data_dir = Path(imported_dataset["data_dir"])
     actual = _read_csv_rows(data_dir / "CRLSAF1.abs.csv")
-    name_id = perl_name_id_by_stem["CRLSAF1"]
-    expected = _read_perl_rows(oracle_data_dir / f"{name_id}-abs.txt")
+    expected = _read_perl_rows(oracle_data_dir / "CRLSAF1-abs.txt")
 
     _assert_rows_match(actual, expected)
     assert min(value for _, value in actual) == 1.0
@@ -81,13 +75,11 @@ def test_absorption_import_matches_perl_oracle_and_clamps(
 def test_fluorescence_import_matches_perl_oracle_and_normalizes(
     imported_dataset: dict[str, object],
     oracle_data_dir: Path,
-    perl_name_id_by_stem: dict[str, str],
 ) -> None:
     """Fluorescence imports should normalize to unity and match the oracle."""
     data_dir = Path(imported_dataset["data_dir"])
     actual = _read_csv_rows(data_dir / "CEYLF1.fluor.csv")
-    name_id = perl_name_id_by_stem["CEYLF1"]
-    expected = _read_perl_rows(oracle_data_dir / f"{name_id}-ems.txt")
+    expected = _read_perl_rows(oracle_data_dir / "CEYLF1-ems.txt")
 
     _assert_rows_match(actual, expected)
     assert max(value for _, value in actual) == pytest.approx(1.0)
@@ -106,15 +98,10 @@ def test_duplicate_scan_resolution_uses_catalog_default() -> None:
 
 def test_interpolation_matches_known_oracle_wavelengths(
     oracle_data_dir: Path,
-    perl_name_id_by_stem: dict[str, str],
 ) -> None:
     """Interpolated values should match exact-table and midpoint oracle values."""
-    absorption_rows = _read_perl_rows(
-        oracle_data_dir / f"{perl_name_id_by_stem['CRLSAF1']}-abs.txt"
-    )
-    fluor_rows = _read_perl_rows(
-        oracle_data_dir / f"{perl_name_id_by_stem['CEYLF1']}-ems.txt"
-    )
+    absorption_rows = _read_perl_rows(oracle_data_dir / "CRLSAF1-abs.txt")
+    fluor_rows = _read_perl_rows(oracle_data_dir / "CEYLF1-ems.txt")
 
     absorber = Absorber("Cr:LiSrAlF6")
     fluorophore = Fluorophore("Ce:LiYF4")

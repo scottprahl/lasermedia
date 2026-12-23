@@ -87,9 +87,7 @@ class Catalog:
         """
         return material_metadata(self.payload, name)
 
-    def resolve(
-        self, name: str, kind: str, scan: str | None = None
-    ) -> dict[str, object]:
+    def resolve(self, name: str, kind: str, scan: str | None = None) -> dict[str, object]:
         """Resolve a material name and kind to one scan metadata record.
 
         Args:
@@ -115,9 +113,7 @@ class Catalog:
         """
         return material_scan_ids(self.payload, name, kind=kind)
 
-    def header(
-        self, name: str, kind: str, scan: str | None = None
-    ) -> dict[str, object]:
+    def header(self, name: str, kind: str, scan: str | None = None) -> dict[str, object]:
         """Return the parsed source header for one resolved scan.
 
         Args:
@@ -132,9 +128,7 @@ class Catalog:
         metadata = self.resolve(name, kind, scan=scan)
         return scan_header(metadata)
 
-    def headers(
-        self, name: str, kind: str | None = None
-    ) -> dict[str, dict[str, object]]:
+    def headers(self, name: str, kind: str | None = None) -> dict[str, dict[str, object]]:
         """Return parsed source headers for one material.
 
         Args:
@@ -282,9 +276,7 @@ def load_packaged_catalog(path: str | Path | None = None) -> dict[str, object]:
         return json.load(handle)
 
 
-def materials(
-    catalog: dict[str, object] | None = None, kind: str | None = None
-) -> list[str]:
+def materials(catalog: dict[str, object] | None = None, kind: str | None = None) -> list[str]:
     """Return available material names from a catalog payload.
 
     Args:
@@ -308,9 +300,7 @@ def materials(
     return sorted(names)
 
 
-def resolve_material(
-    catalog: dict[str, object] | Catalog | None, name: str
-) -> dict[str, object]:
+def resolve_material(catalog: dict[str, object] | Catalog | None, name: str) -> dict[str, object]:
     """Resolve one material name to its grouped catalog metadata.
 
     Args:
@@ -415,9 +405,7 @@ def material_scan_ids(
         raise ValueError("catalog scans payload is invalid")
 
     return [
-        scan_id
-        for scan_id in scan_ids
-        if isinstance(scans.get(scan_id), dict) and scans[scan_id].get("kind") == kind
+        scan_id for scan_id in scan_ids if isinstance(scans.get(scan_id), dict) and scans[scan_id].get("kind") == kind
     ]
 
 
@@ -449,9 +437,7 @@ def material_headers(
     return headers
 
 
-def material_metadata(
-    catalog: dict[str, object] | Catalog | None, name: str
-) -> dict[str, object]:
+def material_metadata(catalog: dict[str, object] | Catalog | None, name: str) -> dict[str, object]:
     """Return grouped metadata for one material.
 
     Args:
@@ -474,9 +460,7 @@ def material_metadata(
         "default_excitation": material.get("default_excitation"),
         "scan_ids": material_scan_ids(payload, display_name),
         "absorption_scans": material_scan_ids(payload, display_name, ABSORPTION_KIND),
-        "fluorescence_scans": material_scan_ids(
-            payload, display_name, FLUORESCENCE_KIND
-        ),
+        "fluorescence_scans": material_scan_ids(payload, display_name, FLUORESCENCE_KIND),
         "excitation_scans": material_scan_ids(payload, display_name, EXCITATION_KIND),
     }
 
@@ -497,9 +481,7 @@ def load_series(data_file: str) -> tuple[list[float], list[float]]:
     """
     data_path = packaged_data_dir() / data_file
     if not data_path.exists():
-        raise FileNotFoundError(
-            f"missing packaged data file: {data_file}. Run scripts/import_legacy_data.py first."
-        )
+        raise FileNotFoundError(f"missing packaged data file: {data_file}. Run `make import-data` first.")
 
     wavelengths: list[float] = []
     values: list[float] = []

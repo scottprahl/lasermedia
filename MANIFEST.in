@@ -1,7 +1,6 @@
-include README.rst
+include CHANGELOG.rst
 include CITATION.cff
-include pyproject.toml
-include lasermedia/jupyter_lite_config.json
-recursive-include lasermedia/data *.csv *.json
-recursive-include scripts *.py
-recursive-include tests *.py
+include LICENSE.txt
+include README.rst
+
+recursive-include tests *.py *.txt

@@ -138,6 +138,5 @@ class Material:
             A list of :class:`Fluorophore` objects in catalog order.
         """
         return [
-            Fluorophore(self.name, scan=scan_id, catalog=self._catalog)
-            for scan_id in self.scan_ids(FLUORESCENCE_KIND)
+            Fluorophore(self.name, scan=scan_id, catalog=self._catalog) for scan_id in self.scan_ids(FLUORESCENCE_KIND)
         ]

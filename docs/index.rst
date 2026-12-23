@@ -1,19 +1,19 @@
 .. include:: ../README.rst
 
-Example Usage
-=============
-
-.. toctree::
-   :maxdepth: 2
-
 .. toctree::
    :caption: Examples
    :hidden:
 
-   usage
+   usage.ipynb
 
 .. toctree::
    :caption: API
    :hidden:
 
-   api
+   lasermedia
+
+.. toctree::
+   :caption: Versions
+   :hidden:
+
+   changelog

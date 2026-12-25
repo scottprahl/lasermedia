@@ -1,0 +1,29 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-12-25T18:44:28.598588Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-25T18:44:28.598588Z",
+      "mimetype": "image/png",
+      "name": "ndyag.png",
+      "path": "images/ndyag.png",
+      "size": 60453,
+      "type": "file",
+      "writable": true
+    }
+  ],
+  "created": "2026-12-25T18:44:31.906592Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-12-25T18:44:31.906707Z",
+  "mimetype": null,
+  "name": "images",
+  "path": "images",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}

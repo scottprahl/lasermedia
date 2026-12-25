@@ -1,0 +1,28 @@
+{
+  "lasermedia": {
+    "releases": {
+      "0.2.0": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "b800c1503ff217e8674f24fb287d07c5",
+            "sha256": "73a30587ac4e06d1f37a2b96d28135c635eca0bd6ce6734c9877daf16b9016f5"
+          },
+          "downloads": -1,
+          "filename": "lasermedia-0.2.0-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "b800c1503ff217e8674f24fb287d07c5",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.11",
+          "size": 1130341,
+          "upload_time": "2026-12-25T18:44:25.393109Z",
+          "upload_time_iso_8601": "2026-12-25T18:44:25.393109Z",
+          "url": "./lasermedia-0.2.0-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ]
+    }
+  }
+}

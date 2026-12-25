@@ -44,7 +44,7 @@ lasermedia
 
 =================  =====================================================================
 **Testing**        |test-badge| |coverage-badge|
-**Package**        |pypi-badge| |conda-badge| |pyversions-badge| |downloads-badge|
+**Package**        |pypi-badge| |pyversions-badge| |downloads-badge|
 **Documentation**  |readthedocs-badge| |doi-badge| |license-badge|
 **Explore**        |lite-badge|
 =================  =====================================================================

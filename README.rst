@@ -123,7 +123,7 @@ Citation
 
 If you use ``lasermedia`` in academic, instructional, or applied technical work, please cite:
 
-Prahl, S. (2026). *lasermedia: Absorption and fluorescence spectra of laser materials* (Version 0.1.0) [Computer software]. https://github.com/scottprahl/lasermedia
+Prahl, S. (2026). *lasermedia: Absorption and fluorescence spectra of laser materials* (Version 0.2.0) [Computer software]. https://github.com/scottprahl/lasermedia
 
 BibTeX
 ~~~~~~
@@ -134,7 +134,7 @@ BibTeX
      author    = {Scott Prahl},
      title     = {lasermedia: Absorption and fluorescence spectra of laser materials},
      year      = {2026},
-     version   = {0.1.0},
+     version   = {0.2.0},
      url       = {https://github.com/scottprahl/lasermedia}
    }
 

@@ -77,7 +77,7 @@ def test_codes():
 
 def test_main(tmp_path, repo_root, capsys):
     """The command line converts every file, and gives the data in the package."""
-    index = repo_root / "src" / "contents.txt"
+    index = repo_root / "data" / "contents.txt"
     assert importer.main(["--index", str(index), "--outdir", str(tmp_path)]) == 0
     assert "Imported 91 scans across 22 materials" in capsys.readouterr().out
     packaged = repo_root / "lasermedia" / "data"

@@ -21,7 +21,5 @@ docs/api/
 htmlcov/
 uv.lock
 
-# made by `make plots`
-plots/
-# made by makepages.pl
-perl-lasermedia/
+# local only: old Perl scripts, templates, and their output
+perl/

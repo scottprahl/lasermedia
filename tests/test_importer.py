@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from unittest.mock import patch
 
@@ -17,12 +18,12 @@ from lasermedia.material import Material
 
 def test_package_version_is_set() -> None:
     """The new package should expose version metadata."""
-    assert __version__ == "0.1.0"
+    assert re.fullmatch(r"\d+\.\d+\.\d+", __version__)
 
 
 def test_load_legacy_index_reads_expected_entry_count(repo_root: Path) -> None:
     """The importer should see the full legacy contents index."""
-    entries = load_legacy_index(repo_root / "src" / "contents.txt")
+    entries = load_legacy_index(repo_root / "data" / "contents.txt")
     assert len(entries) == 91
     assert entries[0].stem == "CEGDLF1"
     assert entries[0].material == "Ce:GdLiF4"
@@ -30,7 +31,7 @@ def test_load_legacy_index_reads_expected_entry_count(repo_root: Path) -> None:
 
 def test_importer_writes_catalog_and_csv_files(repo_root: Path, tmp_path: Path) -> None:
     """Importing should create packaged CSV files plus the catalog JSON."""
-    catalog = import_legacy_dataset(repo_root / "src" / "contents.txt", tmp_path / "data")
+    catalog = import_legacy_dataset(repo_root / "data" / "contents.txt", tmp_path / "data")
 
     assert len(catalog["scans"]) == 91
     assert len(catalog["materials"]) == 22
@@ -43,7 +44,7 @@ def test_importer_writes_catalog_and_csv_files(repo_root: Path, tmp_path: Path) 
 
 def test_importer_preserves_absorption_header_metadata(repo_root: Path, tmp_path: Path) -> None:
     """Absorption scans should retain the key Perl header metadata."""
-    catalog = import_legacy_dataset(repo_root / "src" / "contents.txt", tmp_path / "data")
+    catalog = import_legacy_dataset(repo_root / "data" / "contents.txt", tmp_path / "data")
 
     header = catalog["scans"]["NDYAG"]["header"]
     assert header["experiment_date"] == "22 January 1988"
@@ -57,7 +58,7 @@ def test_importer_preserves_absorption_header_metadata(repo_root: Path, tmp_path
 
 def test_importer_preserves_fluorescence_header_metadata(repo_root: Path, tmp_path: Path) -> None:
     """Fluorescence scans should retain their detector and polarization metadata."""
-    catalog = import_legacy_dataset(repo_root / "src" / "contents.txt", tmp_path / "data")
+    catalog = import_legacy_dataset(repo_root / "data" / "contents.txt", tmp_path / "data")
 
     header = catalog["scans"]["CEYLF1"]["header"]
     assert header["experiment_date"] == "15 August 1994"

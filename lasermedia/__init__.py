@@ -5,7 +5,7 @@ class, which groups absorption and fluorescence scans for a named laser
 material. Lower-level :class:`lasermedia.absorption.Absorber` and
 :class:`lasermedia.fluorescence.Fluorophore` objects expose single-scan access,
 while :func:`lasermedia.importer.import_legacy_dataset` converts the raw legacy
-``src/*.TXT`` files into the packaged CSV and JSON data used at runtime.
+``data/*.TXT`` files into the packaged CSV and JSON data used at runtime.
 
 Typical interactive usage is::
 
@@ -33,6 +33,6 @@ __all__ = (
     "materials",
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __author__ = "Scott Prahl"
 __license__ = "MIT"

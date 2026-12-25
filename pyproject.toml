@@ -25,6 +25,22 @@ keywords = [
     "absorption",
     "fluorescence",
     "optical properties",
+    "laser materials",
+    "laser crystals",
+    "solid-state laser",
+    "gain media",
+    "spectroscopy",
+    "rare earth",
+    "neodymium",
+    "holmium",
+    "thulium",
+    "erbium",
+    "cerium",
+    "chromium",
+    "Nd:YAG",
+    "YAG",
+    "YLF",
+    "photonics",
 ]
 readme = "README.rst"
 license = "MIT"
@@ -137,7 +153,5 @@ ignore = [
   "docs/*",
   "docs/**/*",
   "release.txt",
-  "*.template",
-  "makepages.pl",
-  "src/*",
+  "data/*",
 ]

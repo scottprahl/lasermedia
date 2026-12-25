@@ -46,7 +46,7 @@ def _assert_rows_match(actual: list[tuple[float, float]], expected: list[tuple[f
 
 def test_header_parsing_from_representative_raw_files(repo_root: Path) -> None:
     """Representative raw scans should parse into the expected header metadata."""
-    entries = {entry.stem: entry for entry in load_legacy_index(repo_root / "src" / "contents.txt")}
+    entries = {entry.stem: entry for entry in load_legacy_index(repo_root / "data" / "contents.txt")}
 
     ndyag_metadata, _ = parse_legacy_scan(entries["NDYAG"])
     ceylf1_metadata, _ = parse_legacy_scan(entries["CEYLF1"])

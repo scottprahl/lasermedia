@@ -2,8 +2,8 @@ cff-version: 1.2.0
 type: software
 message: If you use this software, please cite it as below.
 title: 'lasermedia: Absorption and fluorescence spectra of laser materials'
-version: 0.1.0
-date-released: '2026-12-22'
+version: 0.2.0
+date-released: '2026-12-25'
 repository-code: https://github.com/scottprahl/lasermedia
 license: MIT
 authors:

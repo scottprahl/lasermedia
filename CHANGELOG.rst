@@ -1,7 +1,7 @@
 Changelog
 =========
 
-0.1.0 (unreleased)
+0.2.0 (2026-12-25)
 ------------------
 * first version of the Python package, which replaces the web pages made by ``makepages.pl``
 * ``Material``, ``Absorber``, and ``Fluorophore`` give the absorption or fluorescence of a laser material at any wavelength

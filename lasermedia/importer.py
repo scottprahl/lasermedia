@@ -1,7 +1,7 @@
 """Import raw legacy spectra into packaged CSV and catalog files.
 
-The legacy NASA laser media data lives in ``src/*.TXT`` files plus the
-``src/contents.txt`` index. This module parses those raw files, preserves the
+The legacy NASA laser media data lives in ``data/*.TXT`` files plus the
+``data/contents.txt`` index. This module parses those raw files, preserves the
 essential header metadata, applies the same normalization rules as the Perl
 pipeline, and writes a compact runtime format:
 
@@ -462,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--index",
-        default=repo_root / "src" / "contents.txt",
+        default=repo_root / "data" / "contents.txt",
         type=Path,
         help="Path to the legacy contents.txt file.",
     )

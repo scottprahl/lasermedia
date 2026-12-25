@@ -25,7 +25,7 @@ def oracle_data_dir_path() -> Path:
 def imported_dataset_fixture(repo_root: Path, tmp_path_factory: pytest.TempPathFactory) -> dict[str, object]:
     """Import the full legacy dataset once for regression tests."""
     data_dir = tmp_path_factory.mktemp("imported-data")
-    catalog = import_legacy_dataset(repo_root / "src" / "contents.txt", data_dir)
+    catalog = import_legacy_dataset(repo_root / "data" / "contents.txt", data_dir)
     return {
         "catalog": catalog,
         "data_dir": data_dir,

@@ -6,7 +6,7 @@ runtime. It provides:
 - lookup helpers for material names and scan ids
 - convenience wrappers around the packaged ``catalog.json`` payload
 - CSV readers for packaged tabulated spectra
-- lightweight utilities for the legacy ``src/contents.txt`` index
+- lightweight utilities for the legacy ``data/contents.txt`` index
 
 Most users interact with these helpers indirectly through
 :class:`lasermedia.material.Material`, but the functions here are also useful
@@ -35,7 +35,7 @@ SCAN_TYPE_BY_ID = {
 class LegacyEntry:
     """Reference to one raw legacy spectrum file.
 
-    The legacy ``src/contents.txt`` file maps a scan stem to a display name.
+    The legacy ``data/contents.txt`` file maps a scan stem to a display name.
     Each :class:`LegacyEntry` stores that mapping along with the fully resolved
     path to the raw ``.TXT`` scan file.
     """
@@ -212,7 +212,7 @@ def packaged_catalog_path() -> Path:
 
 
 def load_legacy_index(index_path: str | Path) -> list[LegacyEntry]:
-    """Load the ``src/contents.txt`` file.
+    """Load the ``data/contents.txt`` file.
 
     Args:
         index_path: Path to the legacy ``contents.txt`` index file.

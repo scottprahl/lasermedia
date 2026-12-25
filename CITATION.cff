@@ -4,6 +4,7 @@ message: If you use this software, please cite it as below.
 title: 'lasermedia: Absorption and fluorescence spectra of laser materials'
 version: 0.2.0
 date-released: '2026-12-25'
+doi: 10.5281/zenodo.25638192
 repository-code: https://github.com/scottprahl/lasermedia
 license: MIT
 authors:

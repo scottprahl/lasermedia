@@ -30,8 +30,8 @@
    :target: https://lasermedia.readthedocs.io
    :alt: Docs
 
-.. |doi-badge| image:: https://img.shields.io/badge/DOI-not%20assigned-4c1
-   :target: https://github.com/scottprahl/lasermedia/blob/main/CITATION.cff
+.. |doi-badge| image:: https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25638192-4c1
+   :target: https://doi.org/10.5281/zenodo.25638192
    :alt: DOI
 
 .. |lite-badge| image:: https://img.shields.io/badge/try-JupyterLite-4c1.svg
@@ -123,7 +123,7 @@ Citation
 
 If you use ``lasermedia`` in academic, instructional, or applied technical work, please cite:
 
-Prahl, S. (2026). *lasermedia: Absorption and fluorescence spectra of laser materials* (Version 0.2.0) [Computer software]. https://github.com/scottprahl/lasermedia
+Prahl, S. (2026). *lasermedia: Absorption and fluorescence spectra of laser materials* (Version 0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25638192
 
 BibTeX
 ~~~~~~
@@ -135,7 +135,9 @@ BibTeX
      title     = {lasermedia: Absorption and fluorescence spectra of laser materials},
      year      = {2026},
      version   = {0.2.0},
-     url       = {https://github.com/scottprahl/lasermedia}
+     publisher = {Zenodo},
+     doi       = {10.5281/zenodo.25638192},
+     url       = {https://doi.org/10.5281/zenodo.25638192}
    }
 
 

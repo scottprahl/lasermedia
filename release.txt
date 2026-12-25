@@ -43,7 +43,7 @@ Releasing a new version (X.Y.Z)
   open https://github.com/scottprahl/lasermedia/actions
   open https://pypi.org/project/lasermedia/
   open https://app.readthedocs.org/projects/lasermedia/builds/
-  open https://doi.org/10.5281/zenodo.TODO
+  open https://doi.org/10.5281/zenodo.25638192
   open https://scottprahl.github.io/lasermedia/
 
 # 12. wait for feedstock update, and check that its minimum python and

@@ -2,8 +2,8 @@
    :target: https://github.com/scottprahl/lasermedia/actions/workflows/test.yaml
    :alt: Testing
 
-.. |coverage-badge| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/scottprahl/lasermedia/badges/coverage.json
-   :target: https://github.com/scottprahl/lasermedia/actions/workflows/test.yaml
+.. |coverage-badge| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/scottprahl/lasermedia/main/.github/coverage.json
+   :target: https://github.com/scottprahl/lasermedia/blob/main/.github/coverage.json
    :alt: Coverage
 
 .. |pypi-badge| image:: https://img.shields.io/pypi/v/lasermedia?color=4c1
